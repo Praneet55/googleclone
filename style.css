@@ -1,0 +1,355 @@
+/* ==========================================================================
+   Google Homepage Clone Stylesheet - Pixel Perfect Version
+   ========================================================================== */
+
+/* 1. Global Resets & Variables */
+:root {
+  --text-primary: #202124;
+  --text-secondary: #70757a;
+  --link-color: #3c4043;
+  --bg-button: #f8f9fa;
+  --border-button: #f8f9fa;
+  --border-button-hover: #dadce0;
+  --border-search: #dfe1e5;
+  --bg-footer: #f2f2f2;
+  --border-footer: #dadce0;
+  /* Arial / Helvetica matches Google's actual font stack */
+  --font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: #ffffff;
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 2. Header Navigation */
+.header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  height: 60px;
+  padding: 6px 24px;
+}
+
+.nav-links-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.nav-link {
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.87);
+  text-decoration: none;
+  line-height: 24px;
+  padding: 5px;
+  transition: opacity 0.15s ease;
+}
+
+.nav-link:hover {
+  text-decoration: underline;
+  opacity: 0.85;
+}
+
+/* App Grid Button */
+.icon-button {
+  background: none;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.15s ease;
+}
+
+.icon-button:hover {
+  background-color: rgba(60, 64, 67, 0.08);
+}
+
+.nav-icon {
+  fill: #5f6368;
+  width: 24px;
+  height: 24px;
+}
+
+/* Profile Avatar Button */
+.profile-btn {
+  background: none;
+  border: none;
+  border-radius: 50%;
+  padding: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  margin-left: 4px;
+  transition: background-color 0.15s ease;
+}
+
+.profile-btn:hover {
+  background-color: rgba(60, 64, 67, 0.08);
+}
+
+.profile-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* 3. Main Content Area */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Push logo down precisely to match desktop visual balance */
+  padding-top: calc(100vh * 0.12);
+  padding-bottom: 120px; /* Leaves room for absolute positioned footer */
+  width: 100%;
+}
+
+/* Logo */
+.logo-container {
+  margin-bottom: 28px;
+  user-select: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo {
+  height: 92px;
+  width: 272px;
+}
+
+/* Search Form */
+.search-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Search Box Container */
+.search-box-container {
+  display: flex;
+  align-items: center;
+  width: 90%;
+  max-width: 584px;
+  height: 46px;
+  border: 1px solid var(--border-search);
+  border-radius: 24px;
+  padding: 0 8px 0 14px;
+  background-color: #ffffff;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.search-box-container:hover,
+.search-box-container:focus-within {
+  box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28);
+  border-color: rgba(223, 225, 229, 0);
+}
+
+/* Search Icon */
+.search-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 13px;
+  color: #9aa0a6;
+}
+
+/* Search Input field */
+.search-input {
+  flex: 1;
+  height: 100%;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  color: var(--text-primary);
+  background-color: transparent;
+  padding: 0;
+  vertical-align: middle;
+}
+
+/* Search Tools (Mic + Lens) */
+.search-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tool-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.15s ease;
+}
+
+.tool-btn:hover {
+  background-color: rgba(60, 64, 67, 0.05);
+}
+
+.tool-btn svg {
+  display: block;
+}
+
+/* Action Buttons Container */
+.search-buttons {
+  margin-top: 29px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Button Component */
+.btn {
+  height: 36px;
+  min-width: 96px;
+  padding: 0 16px;
+  background-color: var(--bg-button);
+  border: 1px solid var(--border-button);
+  border-radius: 4px;
+  color: var(--link-color);
+  font-family: var(--font-family);
+  font-size: 14px;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.btn:hover {
+  border-color: var(--border-button-hover);
+  color: var(--text-primary);
+  background-color: #f8f9fa;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+.btn:focus {
+  outline: 1px solid #4285f4;
+}
+
+/* Language offered in */
+.lang-info {
+  margin-top: 29px;
+  font-size: 13px;
+  color: #4d5156;
+}
+
+.lang-info a {
+  color: #1a0dab;
+  text-decoration: none;
+  margin-left: 3px;
+  transition: text-decoration 0.15s ease;
+}
+
+.lang-info a:hover {
+  text-decoration: underline;
+}
+
+/* 4. Footer Section - Fixed exactly at bottom */
+.footer {
+  background-color: var(--bg-footer);
+  border-top: 1px solid var(--border-footer);
+  width: 100%;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+.footer-row {
+  display: flex;
+  padding: 15px 30px;
+}
+
+.country-row {
+  border-bottom: 1px solid var(--border-footer);
+  font-size: 15px;
+  color: rgba(0, 0, 0, 0.54);
+}
+
+.links-row {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  row-gap: 10px;
+}
+
+.footer-links-left,
+.footer-links-right {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.footer-link {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 14px;
+  cursor: pointer;
+  transition: text-decoration 0.15s ease, color 0.15s ease;
+}
+
+.footer-link:hover {
+  text-decoration: underline;
+  color: var(--text-primary);
+}
+
+/* 5. Responsive Design Rules */
+@media (max-width: 768px) {
+  .header {
+    height: 56px;
+    padding: 0 16px;
+  }
+  
+  .main-content {
+    padding-top: calc(100vh * 0.08);
+    padding-bottom: 180px; /* Extra room for wrapped footer links */
+  }
+
+  .logo {
+    height: 72px;
+    width: 213px;
+  }
+
+  .search-box-container {
+    max-width: 90%;
+  }
+
+  .links-row {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 15px 10px;
+  }
+
+  .footer-links-left,
+  .footer-links-right {
+    justify-content: center;
+    gap: 20px;
+  }
+}
